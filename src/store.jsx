@@ -21,6 +21,7 @@ export function StoreProvider({ navFont = 'Nunito', navHoverColor = '#F5B800', c
   const [wishlist, setWishlist] = useState([]);   // saved product ids
   const [user, setUser] = useState(null);         // { email } when signed in
   const [pending, setPending] = useState(null);   // action to resume after login: 'checkout' | 'pass'
+  const [theme, setTheme] = useState('light');    // 'light' | 'dark'
   const toastTimer = useRef(null);
   const heroTimer = useRef(null);
 
@@ -29,6 +30,8 @@ export function StoreProvider({ navFont = 'Nunito', navHoverColor = '#F5B800', c
     heroTimer.current = setInterval(() => setHero((h) => (h + 1) % HERO_SLIDES.length), 5000);
   }, []);
   useEffect(() => { startHeroTimer(); return () => { clearInterval(heroTimer.current); clearTimeout(toastTimer.current); }; }, [startHeroTimer]);
+  useEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);   // drives page bg + image re-invert
+  const toggleTheme = () => setTheme((t) => (t === 'light' ? 'dark' : 'light'));
   const gotoHero = (i) => { startHeroTimer(); setHero((i + HERO_SLIDES.length) % HERO_SLIDES.length); };
 
   const go = (s) => { setScreen(s); window.scrollTo(0, 0); };
@@ -79,6 +82,7 @@ export function StoreProvider({ navFont = 'Nunito', navHoverColor = '#F5B800', c
     points, lastEarned,
     wishlist, wishCount: wishlist.length, toggleWish, inWish,
     user, isLoggedIn: !!user, pending, login, logout, requireLogin,
+    theme, toggleTheme,
     animal, setAnimal, ptype, setPtype, onlySale, setOnlySale, sort, setSort,
     hero, gotoHero, toast,
     en, navFontStack: fontStacks[navFont] || fontStacks.Poppins, navHoverColor

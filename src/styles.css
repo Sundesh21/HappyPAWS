@@ -4,6 +4,11 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body { font-family: Poppins, sans-serif; color: #22264B; background: #fff; }
+
+/* Night mode: the app root is inverted (see App.jsx). Keep the page backdrop dark,
+   and re-invert real photos so they render with their true colors. */
+:root[data-theme="dark"] { background: #0e1020; }
+:root[data-theme="dark"] img { filter: invert(1) hue-rotate(180deg); }
 a { color: #22264B; text-decoration: none; }
 a:hover { color: #F5B800; }
 ::selection { background: #FFE9AE; }
@@ -43,3 +48,42 @@ button:active { transform: translateY(0) scale(.96); }
 .hp-blog:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(34,38,75,.12); }
 
 input, select { font-family: Poppins, sans-serif; }
+img { max-width: 100%; }
+
+/* ---------- Responsive ----------
+   The app styles everything inline, so media queries can't reach those declarations
+   normally. These rules match the inline style strings the components already emit
+   (attribute-substring selectors) and win with !important. */
+
+/* Tablet: dense card grids drop to 2-up */
+@media (max-width: 1024px) {
+  [style*="grid-template-columns:repeat(4"],
+  [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+}
+
+/* Below tablet: stack every multi-column layout; product grids stay 2-up */
+@media (max-width: 900px) {
+  [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+  [style*="grid-template-columns:repeat(4"],
+  [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+
+  /* header: stack nav / logo / actions, wrap them centered, full-width search */
+  .hp-head { grid-template-columns: 1fr !important; justify-items: center; gap: 16px !important; padding: 16px !important; }
+  .hp-head nav { flex-wrap: wrap; justify-content: center; }
+  .hp-head > div:last-child { width: 100%; flex-wrap: wrap; justify-content: center !important; }
+  .hp-head > div:last-child > div:first-child { width: 100% !important; max-width: 360px; }
+}
+
+/* Phone: tighten page gutters, shrink display headings, keep cards 2-up */
+@media (max-width: 640px) {
+  [style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+  [style*="grid-template-columns:repeat(4"],
+  [style*="grid-template-columns:repeat(3"] { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+
+  [style*="max-width:1280px"], [style*="max-width:1100px"],
+  [style*="max-width:1000px"], [style*="max-width:640px"] { padding-left: 16px !important; padding-right: 16px !important; }
+
+  [style*="800 64px"], [style*="800 50px"], [style*="800 46px"], [style*="800 44px"],
+  [style*="800 42px"], [style*="800 40px"], [style*="800 38px"] { font-size: 30px !important; }
+  [style*="font-size:48px"], [style*="font-size:40px"] { font-size: 28px !important; }
+}
