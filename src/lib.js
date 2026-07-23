@@ -12,7 +12,15 @@ export function css(str) {
   return o;
 }
 
-export const money = (n) => '$' + Number(n).toFixed(2);
+/* All prices are authored in USD; NPR is a display-only conversion.
+   ponytail: module-level currency + fixed rate — swap for a live FX fetch if rates need to be real. */
+export const NPR_RATE = 154;
+let currency = 'USD';
+export const setCurrency = (c) => { currency = c; };
+export const money = (n) =>
+  currency === 'NPR'
+    ? '₨' + Math.round(Number(n) * NPR_RATE).toLocaleString('en-IN')
+    : '$' + Number(n).toFixed(2);
 
 export const fontStacks = {
   Fredoka: "'Fredoka',sans-serif",

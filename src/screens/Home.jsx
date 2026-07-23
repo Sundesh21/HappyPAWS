@@ -1,4 +1,4 @@
-import { css } from '../lib';
+import { css, money } from '../lib';
 import { useStore } from '../store';
 import { PRODUCTS, HERO_SLIDES, SUB_PERKS } from '../data';
 import ImgSlot from '../components/ImgSlot';
@@ -96,18 +96,18 @@ export default function Home() {
           <div>
             <div style={css('font:800 13px Poppins,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#FFC93C')}>The HappyPaws Pass</div>
             <h2 style={css("margin:12px 0 14px;font:800 38px 'Fredoka',sans-serif;line-height:1.1")}>Get the Pass, save 15% on everything</h2>
-            <p style={css('margin:0 0 28px;font:600 16px Poppins,sans-serif;line-height:1.65;color:#B9BDD6;max-width:440px')}>Add the Pass once for $19 and every item in your cart drops 15% — for this order and every future one. Or skip it and shop at regular prices.</p>
+            <p style={css('margin:0 0 28px;font:600 16px Poppins,sans-serif;line-height:1.65;color:#B9BDD6;max-width:440px')}>Add the Pass once for {money(19)} and every item in your cart drops 15% — for this order and every future one. Or skip it and shop at regular prices.</p>
             {isMember ? (
               <div style={css('display:inline-block;background:#FFC93C;color:#22264B;padding:16px 32px;border-radius:999px;font:800 15px Poppins,sans-serif')}>💛 You're a Pass member</div>
             ) : (
               <div style={css('display:flex;gap:12px;flex-wrap:wrap')}>
-                <button className="hp-cta" onClick={getPass} style={css('background:#FFC93C;color:#22264B;border:none;padding:16px 32px;border-radius:999px;font:800 15px Poppins,sans-serif;cursor:pointer')}>Get the Pass · $19</button>
+                <button className="hp-cta" onClick={getPass} style={css('background:#FFC93C;color:#22264B;border:none;padding:16px 32px;border-radius:999px;font:800 15px Poppins,sans-serif;cursor:pointer')}>Get the Pass · {money(19)}</button>
                 <button onClick={() => go('listing')} style={css('background:transparent;color:#fff;border:2px solid rgba(255,255,255,.35);padding:16px 28px;border-radius:999px;font:800 15px Poppins,sans-serif;cursor:pointer')}>Shop at regular price</button>
               </div>
             )}
           </div>
           <div style={css('display:flex;flex-direction:column;gap:14px')}>
-            {SUB_PERKS.map((f, i) => (
+            {SUB_PERKS().map((f, i) => (
               <div key={i} style={css('display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.07);padding:16px 18px;border-radius:16px')}>
                 <span style={css('font-size:24px')}>{f[0]}</span>
                 <div><div style={css('font:800 15px Poppins,sans-serif')}>{f[1]}</div><div style={css('font:600 13px Poppins,sans-serif;color:#9FA4C4')}>{f[2]}</div></div>

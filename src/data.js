@@ -1,3 +1,5 @@
+import { money } from './lib';
+
 export const PRODUCTS = [
   { id: 'd1', name: 'Grain-Free Salmon & Sweet Potato', animal: 'dog', animalLabel: 'Dogs', type: 'dry', typeLabel: 'Dry Food', price: 42, oldPrice: 52, rating: 4.8, reviews: 214, blurb: 'Slow-baked kibble with wild-caught salmon as the first ingredient — rich in omega-3 for shiny coats and healthy joints.', slotHint: 'Dog kibble bag — salmon', img: 'uploads/pexels-mart-production-8434635.jpg', ingredients: ['Wild salmon', 'Sweet potato', 'Peas', 'Flaxseed', 'Cranberries'], reviewsList: [{ a: 'Maya R.', r: 5, t: 'My picky lab finishes every bowl. Coat has never looked better.' }, { a: 'Tom H.', r: 5, t: 'Switched from a vet brand — zero tummy issues and he loves it.' }] },
   { id: 'd2', name: 'Slow-Cooked Chicken Stew', animal: 'dog', animalLabel: 'Dogs', type: 'wet', typeLabel: 'Wet Food', price: 28, rating: 4.7, reviews: 156, blurb: 'Hearty chicken stew with garden vegetables, gently cooked in bone broth for extra flavor and hydration.', slotHint: 'Dog wet food cans — chicken', img: 'uploads/nicat-almemmedov-_ZScq1gD66s-unsplash.jpg', ingredients: ['Chicken breast', 'Bone broth', 'Carrots', 'Green beans', 'Brown rice'], reviewsList: [{ a: 'Priya S.', r: 5, t: 'Smells like real food because it is. My senior dog is obsessed.' }, { a: 'Dan K.', r: 4, t: 'Great quality, wish the cans were bigger!' }] },
@@ -19,8 +21,9 @@ export const BLOG_POSTS = [
 /* The HappyPaws Pass — buy it and every other item in the cart drops 15%. */
 export const PASS = { id: 'pass', name: 'HappyPaws Pass', price: 19, rate: 0.85, blurb: '15% off everything, every order' };
 
-export const SUB_PERKS = [
-  ['🚚', 'Free delivery over $49', 'On every subscription order'],
+/* a function, not a constant, so the price re-formats when the currency changes */
+export const SUB_PERKS = () => [
+  ['🚚', `Free delivery over ${money(49)}`, 'On every subscription order'],
   ['💛', 'Save 15% for life', 'Locked-in member pricing'],
   ['⏸️', 'Pause or cancel anytime', 'Full control, no commitment']
 ];

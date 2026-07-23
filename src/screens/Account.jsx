@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { css } from '../lib';
+import { css, money } from '../lib';
 import { useStore } from '../store';
 
 export default function Account() {
@@ -8,7 +8,7 @@ export default function Account() {
   const rows = [
     ['📦', 'Track your orders', 'Live delivery updates', null],
     ['🎟️', 'HappyPaws Pass', isMember ? "Active — 15% off everything" : 'Add the Pass for 15% off everything', isMember ? null : getPass],
-    ['💛', 'Earn Paw Points', 'Earn 1 point for every $1 spent', null]
+    ['💛', 'Earn Paw Points', `Earn 1 point for every ${money(1)} spent`, null]
   ];
   const pendingMsg = pending === 'checkout' ? 'Please sign in to place your order.'
     : pending === 'pass' ? 'Please sign in to get the HappyPaws Pass.' : '';

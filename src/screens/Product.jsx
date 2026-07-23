@@ -53,7 +53,7 @@ export default function Product() {
           </div>
 
           <div style={css('display:flex;gap:20px;flex-wrap:wrap;padding-top:18px;border-top:1px solid #ECEEF6;color:#5A5F7D;font:600 13px Poppins,sans-serif')}>
-            <span>✓ Free shipping over $49</span>
+            <span>✓ Free shipping over {money(49)}</span>
             <span>✓ Vet-approved recipe</span>
             <span>✓ 30-day happiness guarantee</span>
           </div>

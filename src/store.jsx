@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
 import { PRODUCTS, HERO_SLIDES, PASS } from './data';
-import { enrich, money, fontStacks } from './lib';
+import { enrich, money, setCurrency, fontStacks } from './lib';
 
 const StoreContext = createContext(null);
 export const useStore = () => useContext(StoreContext);
@@ -22,6 +22,8 @@ export function StoreProvider({ navFont = 'Nunito', navHoverColor = '#F5B800', c
   const [user, setUser] = useState(null);         // { email } when signed in
   const [pending, setPending] = useState(null);   // action to resume after login: 'checkout' | 'pass'
   const [theme, setTheme] = useState('light');    // 'light' | 'dark'
+  const [currency, setCurrencyState] = useState('USD');   // 'USD' | 'NPR'
+  setCurrency(currency);   // provider renders before children, so money() is current for this pass
   const toastTimer = useRef(null);
   const heroTimer = useRef(null);
 
@@ -83,6 +85,7 @@ export function StoreProvider({ navFont = 'Nunito', navHoverColor = '#F5B800', c
     wishlist, wishCount: wishlist.length, toggleWish, inWish,
     user, isLoggedIn: !!user, pending, login, logout, requireLogin,
     theme, toggleTheme,
+    currency, setCurrency: setCurrencyState, money,
     animal, setAnimal, ptype, setPtype, onlySale, setOnlySale, sort, setSort,
     hero, gotoHero, toast,
     en, navFontStack: fontStacks[navFont] || fontStacks.Poppins, navHoverColor
